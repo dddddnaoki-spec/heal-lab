@@ -1,4 +1,4 @@
-const CACHE='heal-lab-v1.3.0';const PREFIX='heal-lab-';const ASSETS=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE='heal-lab-v1.4.0';const PREFIX='heal-lab-';const ASSETS=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(a=>new Request(a,{cache:"reload"}))))));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith(PREFIX)&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
 self.addEventListener('message',e=>{if(e.data==='SKIP_WAITING')self.skipWaiting()});
